@@ -1,0 +1,19 @@
+services:
+  samba:
+    image: ubuntu:22.04
+    container_name: samba-atividade
+    hostname: samba-atividade
+    working_dir: /root
+    ports:
+      - "139:139"
+      - "445:445"
+    volumes:
+      - ./smb.conf:/tmp/smb.conf:ro
+      - ./setup.sh:/setup.sh:ro
+    command: >
+      bash -lc "
+      export DEBIAN_FRONTEND=noninteractive &&
+      apt-get update &&
+      apt-get install -y samba smbclient &&
+      bash /setup.sh
+      "
